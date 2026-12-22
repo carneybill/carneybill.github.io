@@ -4,9 +4,9 @@ subtitle: "Separate capacity, cash savings, and pipeline before claiming a retur
 description: "Measure AI marketing value with a baseline, full workflow costs, quality checks, and business outcomes. Separate capacity gains from cash savings and pipeline."
 date: 2026-12-20T09:00:00-05:00
 author: "Bill Carney"
-draft: true
+publishDate: 2026-12-22
+draft: false
 images:
-- /blog/assets/roi-thumbnail.jpg
 - /blog/assets/roi.jpg
 layout: single-sidebar
 categories:
