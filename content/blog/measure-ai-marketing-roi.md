@@ -5,6 +5,9 @@ description: "Measure AI marketing value with a baseline, full workflow costs, q
 date: 2026-12-20T09:00:00-05:00
 author: "Bill Carney"
 draft: true
+images:
+- /blog/assets/roi-thumbnail.jpg
+- /blog/assets/roi.jpg
 layout: single-sidebar
 categories:
   - "Marketing Operations"
@@ -70,3 +73,6 @@ I would keep a workflow that reliably saves effort and meets its quality standar
 The useful report says what improved, what it cost, and what remains unproven. That is enough to make the next decision.
 
 Use the [AI in B2B marketing guide](/ai-in-marketing/) to connect measurement with workflow design, review, and human ownership.
+
+
+Photo by <a href="https://unsplash.com/@justin_morgan?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Justin Morgan</a> on <a href="https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-data-on-it-VxLhYXuLQN8?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
