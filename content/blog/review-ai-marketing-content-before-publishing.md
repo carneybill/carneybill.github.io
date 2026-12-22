@@ -5,7 +5,7 @@ description: "A practical review process for AI marketing content: verify claims
 date: 2026-11-22
 publishDate: 2026-11-22
 author: "Bill Carney"
-draft: true
+draft: false
 images:
 - /blog/assets/review.jpg
 layout: single-sidebar

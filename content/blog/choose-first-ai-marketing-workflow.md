@@ -5,7 +5,7 @@ description: "Choose a first AI marketing pilot with approved inputs, a clear qu
 date: 2026-10-17
 publishDate: 2026-10-17
 author: "Bill Carney"
-draft: true
+draft: false
 images:
 - /blog/assets/workflows.jpg
 layout: single-sidebar
