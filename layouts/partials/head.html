@@ -31,32 +31,22 @@
   <meta name="description" content="{{ $description }}">
   <link rel="canonical" href="{{ $canonical }}">
   {{ if .Params.noindex }}<meta name="robots" content="noindex,nofollow">{{ end }}
-  {{ template "_internal/opengraph.html" . }}
-  {{ template "_internal/schema.html" . }}
-  {{ template "_internal/twitter_cards.html" . }}
-  {{- $schemaType := "WebPage" -}}
-  {{- if .IsHome -}}
-    {{- $schemaType = "WebSite" -}}
-  {{- else if and .IsPage (eq .Section "blog") -}}
-    {{- $schemaType = "BlogPosting" -}}
-  {{- else if or (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") -}}
-    {{- $schemaType = "CollectionPage" -}}
-  {{- end -}}
-  {{- $schema := dict "@context" "https://schema.org" "@type" $schemaType "name" $pageTitle "description" $description "url" $canonical -}}
-  {{- if eq $schemaType "BlogPosting" -}}
-    {{- $schema = merge $schema (dict "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" (dict "@type" "Person" "name" (.Params.author | default "Bill Carney"))) -}}
-    {{- with .Params.images -}}
-      {{- $schema = merge $schema (dict "image" ((index . 0) | absURL)) -}}
-    {{- end -}}
-  {{- end -}}
-  {{- with .Params.faqs -}}
-    {{- $entities := slice -}}
-    {{- range . -}}
-      {{- $entities = $entities | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" .answer)) -}}
-    {{- end -}}
-    {{- $schema = merge $schema (dict "@type" "FAQPage" "mainEntity" $entities) -}}
-  {{- end -}}
-  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ $pageTitle }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ $canonical }}">
+  <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $pageTitle }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  {{- $image := .Site.Params.socialImage -}}
+  {{- with .Params.images }}{{ $image = index . 0 }}{{ end -}}
+  {{- with $image }}
+  <meta property="og:image" content="{{ . | absURL }}">
+  <meta name="twitter:image" content="{{ . | absURL }}">
+  {{ end }}
+  {{ if not .Params.noindex }}<meta name="robots" content="max-image-preview:large">{{ end }}
+  {{ partial "structured-data.html" (dict "page" . "title" $pageTitle "description" $description "canonical" $canonical "image" $image) }}
   {{ template "_internal/google_analytics.html" . }}
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18182076863"></script>

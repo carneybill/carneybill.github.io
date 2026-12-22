@@ -1,5 +1,5 @@
 ---
-title: "Carney"
+title: "Bill Carney | B2B Positioning, Growth Strategy & AI-Era Trust"
 subtitle: "Growth operator and AI-era B2B strategy voice"
 description: "Bill Carney helps technical B2B companies turn complexity into clarity, credibility, and growth through positioning, growth systems, AI-era proof, and operator-level execution."
 date: 2021-02-15T12:27:33-06:00

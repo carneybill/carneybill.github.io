@@ -3,7 +3,7 @@ title: Insights
 description: "Executive notes from Carney on AI-era B2B marketing, positioning, proof, growth systems, trust, credibility, marketing operations, and practical product building."
 author: Carney
 images:
-  - https://via.placeholder.com/960x480?text=SECTION+IMAGE
+  - /img/bill-about-cinematic.jpg
 date: 2019-02-20
 publishDate: 2019-02-20
 layout: list-grid # list, list-sidebar, list-grid

@@ -22,6 +22,9 @@ header:
 
 
 footer:
+  - name: AI Marketing Guide
+    title: How to use AI in B2B marketing
+    url: /ai-in-marketing/
   - name: Clients
     title: Client login
     url: https://clients.carney.wiki/

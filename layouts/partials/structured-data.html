@@ -1,0 +1,40 @@
+{{- $p := .page -}}
+{{- $personID := "#bill-carney" | absURL -}}
+{{- $siteID := "#website" | absURL -}}
+{{- $person := dict "@type" "Person" "@id" $personID "name" "Bill Carney" "url" ("about/" | absURL) "image" ("img/bill-about-cinematic.jpg" | absURL) "sameAs" (slice "https://www.linkedin.com/in/bcarney/" "https://github.com/carneybill") -}}
+{{- $website := dict "@type" "WebSite" "@id" $siteID "url" site.BaseURL "name" site.Title "publisher" (dict "@id" $personID) "inLanguage" site.LanguageCode -}}
+{{- $type := "WebPage" -}}
+{{- if eq $p.RelPermalink "/about/" }}{{ $type = "AboutPage" }}{{ end -}}
+{{- if or (eq $p.Kind "section") (eq $p.Kind "taxonomy") (eq $p.Kind "term") }}{{ $type = "CollectionPage" }}{{ end -}}
+{{- $pageID := printf "%s#webpage" .canonical -}}
+{{- $page := dict "@type" $type "@id" $pageID "url" .canonical "name" .title "description" .description "isPartOf" (dict "@id" $siteID) "inLanguage" site.LanguageCode -}}
+{{- if or $p.IsHome (eq $type "AboutPage") }}{{ $page = merge $page (dict "about" (dict "@id" $personID)) }}{{ end -}}
+{{- $graph := slice $person $website -}}
+{{- if and $p.IsPage (eq $p.Section "blog") -}}
+  {{- $author := dict "@id" $personID -}}
+  {{- if ne ($p.Params.author | default "Bill Carney") "Bill Carney" }}{{ $author = dict "@type" "Person" "name" $p.Params.author }}{{ end -}}
+  {{- $article := dict "@type" "BlogPosting" "@id" (printf "%s#article" .canonical) "headline" $p.Title "description" .description "url" .canonical "mainEntityOfPage" (dict "@id" $pageID) "author" $author "publisher" (dict "@id" $personID) "datePublished" ($p.PublishDate.Format "2006-01-02T15:04:05Z07:00") "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00") "inLanguage" site.LanguageCode -}}
+  {{- with .image }}{{ $article = merge $article (dict "image" (. | absURL)) }}{{ end -}}
+  {{- $graph = $graph | append $article -}}
+{{- end -}}
+{{- with $p.Params.faqs -}}
+  {{- $entities := slice -}}
+  {{- range . }}{{ $entities = $entities | append (dict "@type" "Question" "name" .question "acceptedAnswer" (dict "@type" "Answer" "text" .answer)) }}{{ end -}}
+  {{- $page = merge $page (dict "@type" "FAQPage" "mainEntity" $entities) -}}
+{{- end -}}
+{{- if not $p.IsHome -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL) -}}
+  {{- $position := 2 -}}
+  {{- with $p.Parent -}}
+    {{- if not .IsHome -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" $position "name" .Title "item" .Permalink) -}}
+      {{- $position = add $position 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $position "name" $p.Title "item" .canonical) -}}
+  {{- $breadcrumbID := printf "%s#breadcrumb" .canonical -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $breadcrumbID "itemListElement" $items) -}}
+  {{- $page = merge $page (dict "breadcrumb" (dict "@id" $breadcrumbID)) -}}
+{{- end -}}
+{{- $graph = $graph | append $page -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -10,6 +10,10 @@
         <div class="post-meta-line">
           {{ with .Params.categories }}{{ with index . 0 }}<a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}{{ end }}
           {{ if .CurrentSection.Params.show_post_date }}<time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "January 2, 2006" }}</time>{{ end }}
+          {{ if eq .Section "blog" }}
+          <span>By {{ if eq (.Params.author | default "Bill Carney") "Bill Carney" }}<a href="/about/" rel="author">Bill Carney</a>{{ else }}{{ .Params.author }}{{ end }}</span>
+          {{ if gt .Lastmod .PublishDate }}<span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>{{ end }}
+          {{ end }}
           <span>{{ .ReadingTime }} min read</span>
         </div>
         <h1>{{ .Title }}</h1>

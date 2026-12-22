@@ -16,7 +16,11 @@ footnoteReturnLinkContents = "&#8617;" # ↩
 paginate = 9
 preserveTaxonomyNames = true
 
+enableRobotsTXT = true
+
 [params]
+  description = "Bill Carney helps technical B2B companies clarify positioning, build buyer-facing proof, and turn strategy into growth systems."
+  socialImage = "/img/bill-about-cinematic.jpg"
   orgName = "carney.wiki"
   orgLocal = "Brooklyn, NY"
   favicon = "/img/favicon.ico?v=0"
