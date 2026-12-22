@@ -2,9 +2,12 @@
 title: "How Should You Review AI Marketing Content Before Publishing?"
 subtitle: "Check the claim, its evidence, and the buyer decision before polishing the prose."
 description: "A practical review process for AI marketing content: verify claims and sources, preserve positioning, check permissions, and name the final approver."
-date: 2026-12-20T09:00:00-05:00
+date: 2026-11-22
+publishDate: 2026-11-22
 author: "Bill Carney"
 draft: true
+images:
+- /blog/assets/review.jpg
 layout: single-sidebar
 categories:
   - "Content Strategy"
@@ -72,3 +75,5 @@ Correct the published content and the source record that allowed the mistake. Ch
 That feedback is how the process improves. A review system should make the next piece easier to trust, rather than require the same investigation every time.
 
 For the broader argument, read [Content Is Cheap. Credibility Is Not.](/blog/ai-era-content-cheap-credibility-not/). Return to the [AI in B2B marketing guide](/ai-in-marketing/) for workflow and measurement questions.
+
+Photo by <a href="https://unsplash.com/@purzlbaum?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Claudio Schwarz</a> on <a href="https://unsplash.com/photos/a-black-background-with-a-red-and-green-sign-wQeM8nIx4WM?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>

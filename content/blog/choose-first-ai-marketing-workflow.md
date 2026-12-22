@@ -2,9 +2,12 @@
 title: "Which Marketing Workflow Should You Automate With AI First?"
 subtitle: "Choose a job you can evaluate before giving a system more work."
 description: "Choose a first AI marketing pilot with approved inputs, a clear quality standard, a human owner, and a baseline that includes review time."
-date: 2026-12-20T09:00:00-05:00
+date: 2026-10-17
+publishDate: 2026-10-17
 author: "Bill Carney"
 draft: true
+images:
+- /blog/assets/workflows.jpg
 layout: single-sidebar
 categories:
   - "Marketing Operations"
@@ -70,3 +73,5 @@ A drafting workflow might first learn to check its sources more reliably. It mig
 Start with a job you can judge. Keep the person who owns the outcome close enough to stop bad work.
 
 For the wider approach, use the [AI in B2B marketing guide](/ai-in-marketing/). For permissions and oversight, read [Your AI Agent Is a Toddler With Root Access](/blog/your-ai-agent-is-a-toddler-with-root-access/).
+
+Photo by <a href="https://unsplash.com/@campaign_creators?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Campaign Creators</a> on <a href="https://unsplash.com/photos/man-writing-on-white-board---kQ4tBklJI?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
